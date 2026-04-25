@@ -20,7 +20,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun CartScreen(
     cartVm: CartViewModel,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onCheckout: () -> Unit = {}
 ) {
     val items by cartVm.items.collectAsState()
     val total = cartVm.total()
@@ -43,7 +44,7 @@ fun CartScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
-        bottomBar = { CartTotalBar(total = total) }
+        bottomBar = { CartTotalBar(total = total, onCheckout = onCheckout) }
     ) { padding ->
         WineBackground {
             Column(
@@ -148,7 +149,7 @@ private fun CartItemCard(
 }
 
 @Composable
-private fun CartTotalBar(total: Double) {
+private fun CartTotalBar(total: Double, onCheckout: () -> Unit = {}) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -164,7 +165,7 @@ private fun CartTotalBar(total: Double) {
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextButton(onClick = { /* checkout later */ }) {
+                TextButton(onClick = onCheckout) {
                     Text("Next", color = Color.White)
                 }
                 Spacer(Modifier.weight(1f))
